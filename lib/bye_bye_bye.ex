@@ -6,10 +6,17 @@ defmodule ByeByeBye do
   alias ByeByeBye.MbtaClient
   alias ByeByeBye.Config
 
-  @cancellation_effects ["NO_SERVICE", "CANCELLATION"]
+  @cancellation_effects [
+    %{route_type: 2, effect: "CANCELLATION"},
+    %{route_type: 4, effect: "CANCELLATION"},
+    %{route_type: 4, effect: "SUSPENSION"}
+  ]
 
   @doc """
   Filters alerts to include only those with cancellation effects.
+  Checks the alerts against the above list of "cancellation_effects".
+  The effect and the route type of at least 1 of the alert's informed entities
+  must match for the alert to stay in.
 
   ## Parameters
     * `alerts` - List of alert maps from the MBTA API
@@ -18,9 +25,23 @@ defmodule ByeByeBye do
     A filtered list containing only the cancellation alerts
   """
   def get_cancellations(alerts) do
-    cancellations = Enum.filter(alerts, &(&1["attributes"]["effect"] in @cancellation_effects))
+    cancellations = Enum.filter(alerts, &cancellation_alert?/1)
     Logger.info("Found #{length(cancellations)} cancellations")
     cancellations
+  end
+
+  defp cancellation_alert?(alert) do
+    alert_route_types =
+      Map.get(alert["attributes"], "informed_entity", []) |> Enum.map(& &1["route_type"])
+
+    alert_effect = alert["attributes"]["effect"]
+
+    Enum.any?(@cancellation_effects, fn cancellation_effect ->
+      effects_match? = cancellation_effect.effect == alert_effect
+      route_types_match? = cancellation_effect.route_type in alert_route_types
+
+      effects_match? and route_types_match?
+    end)
   end
 
   def main(_args) do
