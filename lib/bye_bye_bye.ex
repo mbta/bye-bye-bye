@@ -32,7 +32,7 @@ defmodule ByeByeBye do
 
   defp cancellation_alert?(alert) do
     alert_route_types =
-      Map.get(alert["attributes"], "informed_entity", []) |> Enum.map(& &1["route_type"])
+      alert["attributes"]["informed_entity"] |> MapSet.new(& &1["route_type"])
 
     alert_effect = alert["attributes"]["effect"]
 

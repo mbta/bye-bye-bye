@@ -16,7 +16,7 @@ defmodule ByeByeByeTest do
             "informed_entity" => [%{"route_type" => 2}]
           }
         },
-        %{"attributes" => %{"effect" => "NO_SERVICE"}}
+        %{"attributes" => %{"effect" => "NO_SERVICE", "informed_entity" => []}}
       ]
 
       result = ByeByeBye.get_cancellations(alerts)
