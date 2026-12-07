@@ -60,7 +60,7 @@ defmodule ByeByeBye.Utils do
         trip: %TripDescriptor{
           trip_id: trip_id,
           route_id: route_id,
-          schedule_relationship: "CANCELED",
+          schedule_relationship: :CANCELED,
           start_date: start_date
         },
         stop_time_update: Enum.map(schedule, &schedule_to_stop_time_update/1)
@@ -72,7 +72,7 @@ defmodule ByeByeBye.Utils do
     %StopTimeUpdate{
       stop_id: schedule["relationships"]["stop"]["data"]["id"],
       stop_sequence: schedule["attributes"]["stop_sequence"],
-      schedule_relationship: "SKIPPED"
+      schedule_relationship: :SKIPPED
     }
   end
 
