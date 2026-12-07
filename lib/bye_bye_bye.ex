@@ -92,7 +92,10 @@ defmodule ByeByeBye do
       {json, pb}
     else
       {:error, reason} ->
-        Logger.error("Failed to encode message reason=\"#{inspect(reason)}\"")
+        Logger.error(
+          ~s(Failed to encode message reason="#{inspect(reason)}" message="#{inspect(message)}")
+        )
+
         halt(1)
     end
   end
