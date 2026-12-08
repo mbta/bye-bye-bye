@@ -134,19 +134,19 @@ defmodule ByeByeBye.UtilsTest do
                  trip: %TripDescriptor{
                    trip_id: "123",
                    route_id: "Red",
-                   schedule_relationship: "CANCELED",
+                   schedule_relationship: :CANCELED,
                    start_date: ^start_date
                  },
                  stop_time_update: [
                    %StopTimeUpdate{
                      stop_id: "place-abc",
                      stop_sequence: 1,
-                     schedule_relationship: "SKIPPED"
+                     schedule_relationship: :SKIPPED
                    },
                    %StopTimeUpdate{
                      stop_id: "place-def",
                      stop_sequence: 2,
-                     schedule_relationship: "SKIPPED"
+                     schedule_relationship: :SKIPPED
                    }
                  ]
                }
@@ -350,13 +350,13 @@ defmodule ByeByeBye.UtilsTest do
           trip: %TripDescriptor{
             trip_id: "trip_123",
             route_id: "route_456",
-            schedule_relationship: "CANCELED"
+            schedule_relationship: :CANCELED
           },
           stop_time_update: [
             %StopTimeUpdate{
               stop_id: "stop_1",
               stop_sequence: 1,
-              schedule_relationship: "SKIPPED"
+              schedule_relationship: :SKIPPED
             }
           ]
         }
@@ -399,12 +399,12 @@ defmodule ByeByeBye.UtilsTest do
         %StopTimeUpdate{
           stop_id: "stop_1",
           stop_sequence: 1,
-          schedule_relationship: "SKIPPED"
+          schedule_relationship: :SKIPPED
         },
         %StopTimeUpdate{
           stop_id: "stop_2",
           stop_sequence: 2,
-          schedule_relationship: "SKIPPED"
+          schedule_relationship: :SKIPPED
         }
       ]
 
