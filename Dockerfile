@@ -1,5 +1,5 @@
 # Build stage
-FROM hexpm/elixir:1.20.5-erlang-29.1.2-alpine-3.24.3 AS builder
+FROM hexpm/elixir:1.20.5-erlang-29.2-alpine-3.24.4 AS builder
 RUN apk add --no-cache protobuf
 WORKDIR /app
 
